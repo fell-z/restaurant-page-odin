@@ -1,6 +1,10 @@
 :root {
   --clr-primary: hsl(140deg 80% 85%);
   --clr-accent: hsl(from var(--clr-primary) h s calc(l + 10));
+  --clr-outline: hsl(from var(--clr-primary) h calc(s - 20) calc(l - 40));
+
+  /* feature somewhat available across browsers */
+  scrollbar-gutter: stable;
 }
 
 *,
@@ -56,10 +60,15 @@ button {
   &:active {
     opacity: 0.5;
   }
+
+  &.selected {
+    outline: 2px solid var(--clr-outline);
+  }
 }
 
 #content {
-  margin: 48px 200px;
+  max-width: 800px;
+  margin: 48px auto;
   padding: 32px;
   background-color: var(--clr-primary);
 
@@ -72,7 +81,44 @@ section {
   padding: 16px;
   background-color: var(--clr-accent);
 
+  h1 {
+    text-align: center;
+  }
+
   h2 {
     margin-bottom: 8px;
+  }
+}
+
+.dishes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  h2 {
+    border-bottom: 2px solid var(--clr-outline);
+    padding-bottom: 8px;
+  }
+
+  article {
+    padding: 16px;
+    border-block: 3px dotted var(--clr-outline);
+  }
+}
+
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  h1 {
+    border-bottom: 2px solid var(--clr-outline);
+    padding-bottom: 4px;
+  }
+
+  article {
+    border: 1px solid var(--clr-outline);
+    border-radius: 6px;
+    padding: 8px 16px;
   }
 }
